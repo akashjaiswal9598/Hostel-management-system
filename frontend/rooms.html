@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hostel - Rooms</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/rooms.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+            <div class="logo-icon"><img src="https://gncdehradun.com/assets/images/logo-desktop.webp" alt=""></div>
+            <div>
+                <h2>GNC Hostel</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+    <nav class="sidebar-menu">
+        <a href="dashboard.html" class="menu-item"><span>📊</span> Dashboard</a>
+        <a href="students.html" class="menu-item"><span>👨‍🎓</span> Students</a>
+        <a href="rooms.html" class="menu-item active"><span>🛏️</span> Rooms</a>
+        <a href="fees.html" class="menu-item"><span>💰</span> Fees & Payments</a>
+        <a href="complaints.html" class="menu-item"><span>📝</span> Complaints</a>
+        <a href="attendance.html" class="menu-item"><span>📋</span> Attendance</a>
+        <a href="notices.html" class="menu-item"><span>📢</span> Notices</a>
+        <a href="mess.html" class="menu-item"><span>🍽️</span> Mess</a>
+        <a href="reports.html" class="menu-item"><span>📈</span> Reports</a>
+    </nav>
+    <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+</aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div>
+            <h1>Rooms</h1>
+            <p>Manage hostel rooms and beds</p>
+        </div>
+        <div class="admin-profile">
+            <div class="profile-avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Admin</small>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-content">
+        <div class="page-actions">
+            <div>
+                <h2>Room Management</h2>
+                <p>Manage rooms, beds and student allocation.</p>
+            </div>
+            <button class="primary-btn" id="addRoomBtn">+ Add Room</button>
+        </div>
+
+        <div class="room-stats">
+            <div class="room-stat">
+                <span>🏢</span>
+                <div>
+                    <small>Total Rooms</small>
+                    <h3 id="totalRooms">0</h3>
+                </div>
+            </div>
+            <div class="room-stat">
+                <span>🛏️</span>
+                <div>
+                    <small>Total Beds</small>
+                    <h3 id="totalBeds">0</h3>
+                </div>
+            </div>
+            <div class="room-stat">
+                <span>👨‍🎓</span>
+                <div>
+                    <small>Occupied</small>
+                    <h3 id="occupiedBeds">0</h3>
+                </div>
+            </div>
+            <div class="room-stat">
+                <span>🟢</span>
+                <div>
+                    <small>Vacant</small>
+                    <h3 id="vacantBeds">0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <input type="text" id="searchRoom" placeholder="🔍 Search room...">
+            <select id="statusFilter">
+                <option value="all">All Rooms</option>
+                <option value="available">Available</option>
+                <option value="full">Full</option>
+            </select>
+        </div>
+
+        <div class="rooms-grid" id="roomsGrid"></div>
+
+        <div id="emptyRooms" class="empty-message">
+            No rooms available.
+        </div>
+    </section>
+</main>
+
+<!-- Add/Edit Room Modal -->
+<div class="modal" id="roomModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add Room</h2>
+                <p>Enter room details</p>
+            </div>
+            <button class="close-btn" id="closeModal">×</button>
+        </div>
+
+        <form id="roomForm">
+            <input type="hidden" id="roomId">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Room Number *</label>
+                    <input type="text" id="roomNumber" placeholder="e.g. A-101" required>
+                </div>
+                <div class="input-group">
+                    <label>Floor</label>
+                    <input type="text" id="floor" placeholder="e.g. Ground Floor">
+                </div>
+                <div class="input-group">
+                    <label>Room Type</label>
+                    <select id="roomType">
+                        <option value="Single">Single</option>
+                        <option value="Double">Double</option>
+                        <option value="Triple">Triple</option>
+                        <option value="Four Bed">Four Bed</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Total Beds *</label>
+                    <input type="number" id="beds" min="1" required>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Save Room</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- View Room Modal -->
+<div class="modal" id="viewRoomModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h2 id="viewRoomTitle">Room Details</h2>
+                <p id="viewRoomSubtitle">Students allocated in this room</p>
+            </div>
+            <button class="close-btn" id="closeViewModal">×</button>
+        </div>
+
+        <div id="roomStudentsList"></div>
+
+        <div class="modal-actions">
+            <button type="button" class="secondary-btn" id="closeViewBtn">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/rooms.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="../css/student.css">
+</head>
+<body>
+<header>
+<div><h2>Student Portal</h2><span>Smart Hostel Management</span></div>
+<div class="student-user"><b id="studentName">Student</b><button id="logoutBtn">Logout</button></div>
+</header>
+<main>
+<section class="profile">
+<h2>My Profile</h2>
+<div class="profile-grid">
+<p><b>Name</b><span id="profileName">-</span></p>
+<p><b>Roll Number</b><span id="rollNumber">-</span></p>
+<p><b>Course</b><span id="course">-</span></p>
+<p><b>Year</b><span id="year">-</span></p>
+<p><b>Phone</b><span id="phone">-</span></p>
+<p><b>Email</b><span id="email">-</span></p>
+<p><b>Room</b><span id="room">-</span></p>
+<p><b>Bed</b><span id="bed">-</span></p>
+</div>
+</section>
+<section class="cards">
+<div class="card"><h3>Attendance</h3><strong id="attendance">0%</strong><span id="attendanceText">0 Present / 0 Total</span></div>
+<div class="card"><h3>Total Fees</h3><strong id="totalFee">₹0</strong><span id="feeStatus">Paid ₹0</span></div>
+<div class="card"><h3>Pending Fees</h3><strong id="pendingFee">₹0</strong><span>Amount Remaining</span></div>
+</section>
+<section class="grid">
+<div class="box"><h2>📅 Today's Attendance</h2><div id="todayAttendance">Loading...</div></div>
+<div class="box"><h2>🍽️ Today's Mess</h2><div id="todayMenu">Loading...</div></div>
+</section>
+<section class="grid">
+<div class="box"><h2>📢 Latest Notices</h2><div id="notices">Loading...</div></div>
+<div class="box"><h2>📝 Submit Complaint</h2><form id="complaintForm">
+<input id="complaintTitle" placeholder="Complaint Title" required>
+<select id="complaintCategory" required><option value="">Category</option><option>Room</option><option>Mess</option><option>Electricity</option><option>Water</option><option>Maintenance</option><option>Other</option></select>
+<select id="complaintPriority"><option>Medium</option><option>Low</option><option>High</option></select>
+<textarea id="complaintDescription" placeholder="Describe your complaint" required></textarea>
+<button type="submit">Submit Complaint</button>
+</form><p id="complaintMessage"></p></div>
+</section>
+<section class="box">
+<h2>📋 My Complaints</h2>
+<div id="myComplaints">Loading...</div>
+</section>
+</main>
+<script src="../js/student-dashboard.js"></script>
+</body>
+</html>

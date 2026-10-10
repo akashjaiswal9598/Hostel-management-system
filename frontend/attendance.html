@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance - Smart Hostel</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/attendance.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+   <aside class="sidebar" id="sidebar">
+
+     <div class="brand">
+            <div class="logo-icon"><img src="https://gncdehradun.com/assets/images/logo-desktop.webp" alt=""></div>
+            <div>
+                <h2>GNC Hostel</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+
+    <nav class="sidebar-menu">
+
+        <a href="dashboard.html" class="menu-item">
+            <span>📊</span> Dashboard
+        </a>
+
+        <a href="students.html" class="menu-item">
+            <span>👨‍🎓</span> Students
+        </a>
+
+        <a href="rooms.html" class="menu-item">
+            <span>🛏️</span> Rooms
+        </a>
+
+        <a href="fees.html" class="menu-item">
+            <span>💰</span> Fees & Payments
+        </a>
+
+        <a href="complaints.html" class="menu-item">
+            <span>📝</span> Complaints
+        </a>
+
+        <a href="attendance.html" class="menu-item">
+            <span>📋</span> Attendance
+        </a>
+
+        <a href="notices.html" class="menu-item">
+            <span>📢</span> Notices
+        </a>
+
+        <a href="mess.html" class="menu-item">
+            <span>🍽️</span> Mess
+        </a>
+
+        <a href="reports.html" class="menu-item">
+            <span>📈</span> Reports
+        </a>
+
+    </nav>
+
+    <button class="logout-btn" id="logoutBtn">
+        🚪 Logout
+    </button>
+
+</aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <div>
+                <h1>Attendance Management</h1>
+                <p>Manage student attendance records</p>
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Controls -->
+        <section class="attendance-controls">
+
+            <div class="date-selector">
+
+                <label>Select Date</label>
+
+                <input
+                    type="date"
+                    id="attendanceDate"
+                >
+
+            </div>
+
+
+            <div class="search-box">
+
+                <span>🔍</span>
+
+                <input
+                    type="text"
+                    id="searchStudent"
+                    placeholder="Search student..."
+                >
+
+            </div>
+
+
+            <select id="courseFilter">
+
+                <option value="all">All Courses</option>
+
+            </select>
+
+
+            <select id="attendanceFilter">
+
+                <option value="all">All</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+                <option value="Not Marked">Not Marked</option>
+
+            </select>
+
+        </section>
+
+
+        <!-- Attendance Stats -->
+        <section class="attendance-stats">
+
+            <div class="attendance-stat">
+
+                <div class="attendance-icon">👨‍🎓</div>
+
+                <div>
+                    <span>Total Students</span>
+                    <strong id="totalStudents">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="attendance-stat">
+
+                <div class="attendance-icon present-icon">✅</div>
+
+                <div>
+                    <span>Present</span>
+                    <strong id="presentCount">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="attendance-stat">
+
+                <div class="attendance-icon absent-icon">❌</div>
+
+                <div>
+                    <span>Absent</span>
+                    <strong id="absentCount">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="attendance-stat">
+
+                <div class="attendance-icon percentage-icon">📊</div>
+
+                <div>
+                    <span>Attendance</span>
+                    <strong id="attendancePercentage">0%</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Attendance Table -->
+        <section class="content-card">
+
+            <div class="card-header attendance-header">
+
+                <div>
+                    <h2>Student Attendance</h2>
+
+                    <p id="selectedDateText">
+                        Attendance for selected date
+                    </p>
+                </div>
+
+
+                <button
+                    class="primary-btn"
+                    id="saveAttendanceBtn"
+                >
+                    💾 Save Attendance
+                </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+                            <th>Student</th>
+                            <th>Roll Number</th>
+                            <th>Course</th>
+                            <th>Room</th>
+                            <th>Status</th>
+                            <th>Overall %</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="attendanceTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="../js/attendance.js"></script>
+
+</body>
+</html>

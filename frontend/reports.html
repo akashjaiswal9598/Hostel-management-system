@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Smart Hostel</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/reports.css">
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+
+     <div class="brand">
+            <div class="logo-icon"><img src="https://gncdehradun.com/assets/images/logo-desktop.webp" alt=""></div>
+            <div>
+                <h2>GNC Hostel</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+
+    <nav class="sidebar-menu">
+
+        <a href="dashboard.html" class="menu-item">
+            <span>📊</span> Dashboard
+        </a>
+
+        <a href="students.html" class="menu-item">
+            <span>👨‍🎓</span> Students
+        </a>
+
+        <a href="rooms.html" class="menu-item">
+            <span>🛏️</span> Rooms
+        </a>
+
+        <a href="fees.html" class="menu-item">
+            <span>💰</span> Fees & Payments
+        </a>
+
+        <a href="complaints.html" class="menu-item">
+            <span>📝</span> Complaints
+        </a>
+
+        <a href="attendance.html" class="menu-item">
+            <span>📋</span> Attendance
+        </a>
+
+        <a href="notices.html" class="menu-item">
+            <span>📢</span> Notices
+        </a>
+
+        <a href="mess.html" class="menu-item">
+            <span>🍽️</span> Mess
+        </a>
+
+        <a href="reports.html" class="menu-item">
+            <span>📈</span> Reports
+        </a>
+
+    </nav>
+
+    <button class="logout-btn" id="logoutBtn">
+        🚪 Logout
+    </button>
+
+</aside>
+
+
+<main class="main-content">
+
+    <header class="topbar">
+
+        <button id="menuBtn" class="menu-btn">☰</button>
+
+        <div>
+            <h1>Reports</h1>
+            <p>Hostel management reports & analytics</p>
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">A</div>
+            <div>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+
+    </header>
+
+
+    <section class="reports-container">
+
+        <!-- Report Cards -->
+
+        <div class="report-cards">
+
+            <div class="report-card">
+                <div class="report-icon">👨‍🎓</div>
+                <div>
+                    <h3 id="totalStudents">0</h3>
+                    <p>Total Students</p>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-icon">🛏️</div>
+                <div>
+                    <h3 id="totalRooms">0</h3>
+                    <p>Total Rooms</p>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-icon">💰</div>
+                <div>
+                    <h3 id="totalCollected">₹0</h3>
+                    <p>Fees Collected</p>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-icon">📝</div>
+                <div>
+                    <h3 id="totalComplaints">0</h3>
+                    <p>Total Complaints</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Report Generator -->
+
+        <div class="report-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Generate Report</h2>
+                    <p>Select a report type to view details.</p>
+                </div>
+            </div>
+
+
+            <div class="report-controls">
+
+                <div class="form-group">
+                    <label>Report Type</label>
+
+                    <select id="reportType">
+
+                        <option value="students">
+                            Student Report
+                        </option>
+
+                        <option value="rooms">
+                            Room Occupancy Report
+                        </option>
+
+                        <option value="fees">
+                            Fee Report
+                        </option>
+
+                        <option value="complaints">
+                            Complaint Report
+                        </option>
+
+                        <option value="attendance">
+                            Attendance Report
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Search / Filter</label>
+
+                    <input
+                        type="text"
+                        id="reportSearch"
+                        placeholder="Search report..."
+                    >
+                </div>
+
+
+                <button id="generateBtn" class="primary-btn">
+                    📊 Generate Report
+                </button>
+
+                <button id="printBtn" class="secondary-btn">
+                    🖨️ Print
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Report Result -->
+
+        <div class="report-result">
+
+            <div class="result-header">
+
+                <div>
+                    <h2 id="resultTitle">Student Report</h2>
+                    <p id="resultCount">0 records</p>
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead id="reportHead">
+                    </thead>
+
+                    <tbody id="reportBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="../js/reports.js"></script>
+
+</body>
+</html>

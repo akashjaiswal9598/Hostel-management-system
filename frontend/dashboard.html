@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Hostel - Dashboard</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="logo-icon"><img src="https://gncdehradun.com/assets/images/logo-desktop.webp" alt=""></div>
+            <div>
+                <h2>GNC Hostel</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item active">
+                <span>📊</span>
+                Dashboard
+            </a>
+
+            <a href="students.html" class="menu-item">
+                <span>👨‍🎓</span>
+                Students
+            </a>
+
+            <a href="rooms.html" class="menu-item">
+                <span>🛏️</span>
+                Rooms
+            </a>
+
+            <a href="fees.html" class="menu-item">
+                <span>💰</span>
+                Fees & Payments
+            </a>
+
+            <a href="complaints.html" class="menu-item">
+                <span>📝</span>
+                Complaints
+            </a>
+
+            <a href="attendance.html" class="menu-item">
+                <span>📋</span>
+                Attendance
+            </a>
+
+            <a href="notices.html" class="menu-item">
+                <span>📢</span>
+                Notices
+            </a>
+
+            <a href="mess.html" class="menu-item">
+                <span>🍽️</span>
+                Mess
+            </a>
+
+            <a href="reports.html" class="menu-item">
+                <span>📈</span>
+                Reports
+            </a>
+
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn">
+            🚪 Logout
+        </button>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">
+                ☰
+            </button>
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back, Admin 👋</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-avatar">
+                    A
+                </div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard Content -->
+        <section class="dashboard-content">
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">👨‍🎓</div>
+
+                    <div>
+                        <span>Total Students</span>
+                        <h2 id="totalStudents">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon">🛏️</div>
+
+                    <div>
+                        <span>Total Rooms</span>
+                        <h2 id="totalRooms">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon">🏠</div>
+
+                    <div>
+                        <span>Occupied Beds</span>
+                        <h2 id="occupiedBeds">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+
+                    <div>
+                        <span>Pending Fees</span>
+                        <h2 id="pendingFees">₹0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Middle Section -->
+            <div class="dashboard-grid">
+
+                <!-- Recent Students -->
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Recent Students</h3>
+                            <p>Recently added hostel students</p>
+                        </div>
+
+                        <a href="students.html">
+                            View All
+                        </a>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Room</th>
+                                    <th>Course</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentStudents">
+
+                                <tr>
+                                    <td colspan="4">
+                                        No student data available
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Complaints -->
+                <div class="dashboard-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Recent Complaints</h3>
+                            <p>Latest hostel complaints</p>
+                        </div>
+
+                        <a href="complaints.html">
+                            View All
+                        </a>
+                    </div>
+
+                    <div id="recentComplaints" class="complaint-list">
+
+                        <div class="empty-state">
+                            <span>📝</span>
+                            <p>No complaints available</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Quick Actions -->
+            <div class="dashboard-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Frequently used hostel management actions</p>
+                    </div>
+                </div>
+
+
+                <div class="quick-actions">
+
+                    <a href="students.html" class="action-btn">
+                        <span>👨‍🎓</span>
+                        <strong>Add Student</strong>
+                    </a>
+
+                    <a href="rooms.html" class="action-btn">
+                        <span>🛏️</span>
+                        <strong>Allocate Room</strong>
+                    </a>
+
+                    <a href="fees.html" class="action-btn">
+                        <span>💰</span>
+                        <strong>Add Payment</strong>
+                    </a>
+
+                    <a href="complaints.html" class="action-btn">
+                        <span>📝</span>
+                        <strong>Manage Complaint</strong>
+                    </a>
+
+                    <a href="notices.html" class="action-btn">
+                        <span>📢</span>
+                        <strong>Publish Notice</strong>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="../js/dashboard.js"></script>
+
+</body>
+
+</html>>

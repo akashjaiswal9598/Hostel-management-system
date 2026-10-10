@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaints | Smart Hostel</title>
+
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/complaints.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+   <aside class="sidebar" id="sidebar">
+
+     <div class="brand">
+            <div class="logo-icon"><img src="https://gncdehradun.com/assets/images/logo-desktop.webp" alt=""></div>
+            <div>
+                <h2>GNC Hostel</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+
+    <nav class="sidebar-menu">
+
+        <a href="dashboard.html" class="menu-item">
+            <span>📊</span> Dashboard
+        </a>
+
+        <a href="students.html" class="menu-item">
+            <span>👨‍🎓</span> Students
+        </a>
+
+        <a href="rooms.html" class="menu-item">
+            <span>🛏️</span> Rooms
+        </a>
+
+        <a href="fees.html" class="menu-item">
+            <span>💰</span> Fees & Payments
+        </a>
+
+        <a href="complaints.html" class="menu-item">
+            <span>📝</span> Complaints
+        </a>
+
+        <a href="attendance.html" class="menu-item">
+            <span>📋</span> Attendance
+        </a>
+
+        <a href="notices.html" class="menu-item">
+            <span>📢</span> Notices
+        </a>
+
+        <a href="mess.html" class="menu-item">
+            <span>🍽️</span> Mess
+        </a>
+
+        <a href="reports.html" class="menu-item">
+            <span>📈</span> Reports
+        </a>
+
+    </nav>
+
+    <button class="logout-btn" id="logoutBtn">
+        🚪 Logout
+    </button>
+
+</aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+
+        <!-- ================= TOPBAR ================= -->
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuBtn">
+                ☰
+            </button>
+
+            <div class="page-heading">
+
+                <h1>Complaint Management</h1>
+
+                <p>
+                    Manage hostel complaints and maintenance requests
+                </p>
+
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="profile-avatar">
+                    A
+                </div>
+
+                <div class="profile-info">
+
+                    <strong>Admin</strong>
+
+                    <small>
+                        Administrator
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= PAGE CONTENT ================= -->
+
+        <div class="page-content">
+
+
+            <!-- ================= ACTION BAR ================= -->
+
+            <section class="action-bar">
+
+                <div class="search-wrapper">
+
+                    <span>🔍</span>
+
+                    <input
+                        type="text"
+                        id="searchComplaint"
+                        placeholder="Search complaint or student..."
+                    >
+
+                </div>
+
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+
+                    <option value="Resolved">
+                        Resolved
+                    </option>
+
+                </select>
+
+
+                <select id="priorityFilter">
+
+                    <option value="all">
+                        All Priority
+                    </option>
+
+                    <option value="High">
+                        High
+                    </option>
+
+                    <option value="Medium">
+                        Medium
+                    </option>
+
+                    <option value="Low">
+                        Low
+                    </option>
+
+                </select>
+
+
+                <button
+                    class="primary-btn"
+                    id="addComplaintBtn"
+                >
+                    + Add Complaint
+                </button>
+
+            </section>
+
+
+            <!-- ================= STAT CARDS ================= -->
+
+            <section class="stats-grid">
+
+
+                <!-- Total -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon total">
+                        📝
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>
+                            Total Complaints
+                        </span>
+
+                        <strong id="totalComplaints">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Pending -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon pending">
+                        ⏳
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>
+                            Pending
+                        </span>
+
+                        <strong id="pendingComplaints">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Progress -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon progress">
+                        🔧
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>
+                            In Progress
+                        </span>
+
+                        <strong id="progressComplaints">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Resolved -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon resolved">
+                        ✅
+                    </div>
+
+                    <div class="stat-info">
+
+                        <span>
+                            Resolved
+                        </span>
+
+                        <strong id="resolvedComplaints">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= COMPLAINT TABLE ================= -->
+
+            <section class="content-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            All Complaints
+                        </h2>
+
+                        <p>
+                            Track and manage student complaints
+                        </p>
+
+                    </div>
+
+                    <span
+                        class="record-count"
+                        id="recordCount"
+                    >
+                        0 Records
+                    </span>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>#</th>
+
+                                <th>Complaint</th>
+
+                                <th>Student</th>
+
+                                <th>Category</th>
+
+                                <th>Priority</th>
+
+                                <th>Date</th>
+
+                                <th>Status</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="complaintsTableBody">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ================= MODAL ================= -->
+
+<div
+    class="modal"
+    id="complaintModal"
+>
+
+    <div class="modal-box">
+
+
+        <!-- Modal Header -->
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2 id="modalTitle">
+                    Add Complaint
+                </h2>
+
+                <p>
+                    Enter complaint details
+                </p>
+
+            </div>
+
+            <button
+                class="close-btn"
+                id="closeModal"
+                type="button"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- Form -->
+
+        <form id="complaintForm">
+
+            <input
+                type="hidden"
+                id="complaintId"
+            >
+
+
+            <!-- Student -->
+
+            <div class="form-group">
+
+                <label>
+                    Student <span>*</span>
+                </label>
+
+                <select
+                    id="studentId"
+                    required
+                >
+
+                    <option value="">
+                        Select Student
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Complaint Title -->
+
+            <div class="form-group">
+
+                <label>
+                    Complaint Title <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="complaintTitle"
+                    placeholder="Enter complaint title"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Category + Priority -->
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Category <span>*</span>
+                    </label>
+
+                    <select
+                        id="category"
+                        required
+                    >
+
+                        <option value="">
+                            Select Category
+                        </option>
+
+                        <option value="Room">
+                            Room
+                        </option>
+
+                        <option value="Mess">
+                            Mess
+                        </option>
+
+                        <option value="Electricity">
+                            Electricity
+                        </option>
+
+                        <option value="Water">
+                            Water
+                        </option>
+
+                        <option value="Maintenance">
+                            Maintenance
+                        </option>
+
+                        <option value="Cleanliness">
+                            Cleanliness
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Priority <span>*</span>
+                    </label>
+
+                    <select
+                        id="priority"
+                        required
+                    >
+
+                        <option value="">
+                            Select Priority
+                        </option>
+
+                        <option value="Low">
+                            Low
+                        </option>
+
+                        <option value="Medium">
+                            Medium
+                        </option>
+
+                        <option value="High">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Description -->
+
+            <div class="form-group">
+
+                <label>
+                    Description <span>*</span>
+                </label>
+
+                <textarea
+                    id="description"
+                    rows="4"
+                    placeholder="Describe the complaint..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- Status + Date -->
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select id="status">
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="In Progress">
+                            In Progress
+                        </option>
+
+                        <option value="Resolved">
+                            Resolved
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="complaintDate"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+                    Save Complaint
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="../js/complaints.js"></script>
+
+</body>
+
+</html>

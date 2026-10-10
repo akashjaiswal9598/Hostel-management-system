@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notices - Smart Hostel</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/notices.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+     <div class="brand">
+            <div class="logo-icon"><img src="https://gncdehradun.com/assets/images/logo-desktop.webp" alt=""></div>
+            <div>
+                <h2>GNC Hostel</h2>
+                <span>Management System</span>
+            </div>
+        </div>
+
+    <nav class="sidebar-menu">
+
+        <a href="dashboard.html" class="menu-item">
+            <span>📊</span> Dashboard
+        </a>
+
+        <a href="students.html" class="menu-item">
+            <span>👨‍🎓</span> Students
+        </a>
+
+        <a href="rooms.html" class="menu-item">
+            <span>🛏️</span> Rooms
+        </a>
+
+        <a href="fees.html" class="menu-item">
+            <span>💰</span> Fees & Payments
+        </a>
+
+        <a href="complaints.html" class="menu-item">
+            <span>📝</span> Complaints
+        </a>
+
+        <a href="attendance.html" class="menu-item">
+            <span>📋</span> Attendance
+        </a>
+
+        <a href="notices.html" class="menu-item">
+            <span>📢</span> Notices
+        </a>
+
+        <a href="mess.html" class="menu-item">
+            <span>🍽️</span> Mess
+        </a>
+
+        <a href="reports.html" class="menu-item">
+            <span>📈</span> Reports
+        </a>
+
+    </nav>
+
+    <button class="logout-btn" id="logoutBtn">
+        🚪 Logout
+    </button>
+
+</aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <div>
+                <h1>Notice Management</h1>
+                <p>Create and manage hostel notices</p>
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <strong>Admin</strong>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Page Actions -->
+        <section class="notice-actions">
+
+            <div class="search-box">
+
+                <span>🔍</span>
+
+                <input
+                    type="text"
+                    id="searchNotice"
+                    placeholder="Search notices..."
+                >
+
+            </div>
+
+
+            <select id="categoryFilter">
+
+                <option value="all">All Categories</option>
+                <option value="General">General</option>
+                <option value="Fee">Fee</option>
+                <option value="Mess">Mess</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Event">Event</option>
+                <option value="Emergency">Emergency</option>
+
+            </select>
+
+
+            <select id="noticeFilter">
+
+                <option value="all">All Notices</option>
+                <option value="Important">Important</option>
+                <option value="Active">Active</option>
+                <option value="Expired">Expired</option>
+
+            </select>
+
+
+            <button
+                class="primary-btn"
+                id="addNoticeBtn"
+            >
+                + Create Notice
+            </button>
+
+        </section>
+
+
+        <!-- Stats -->
+        <section class="notice-stats">
+
+            <div class="notice-stat">
+
+                <div class="notice-stat-icon">📢</div>
+
+                <div>
+                    <span>Total Notices</span>
+                    <strong id="totalNotices">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="notice-stat">
+
+                <div class="notice-stat-icon active-icon">🟢</div>
+
+                <div>
+                    <span>Active</span>
+                    <strong id="activeNotices">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="notice-stat">
+
+                <div class="notice-stat-icon important-icon">⭐</div>
+
+                <div>
+                    <span>Important</span>
+                    <strong id="importantNotices">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="notice-stat">
+
+                <div class="notice-stat-icon expired-icon">⏰</div>
+
+                <div>
+                    <span>Expired</span>
+                    <strong id="expiredNotices">0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Notice List -->
+        <section class="content-card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>All Notices</h2>
+                    <p>Manage announcements for hostel students</p>
+                </div>
+
+            </div>
+
+
+            <div id="noticeList" class="notice-list">
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Notice Modal -->
+
+<div class="modal" id="noticeModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Create Notice</h2>
+                <p>Enter notice information</p>
+            </div>
+
+            <button
+                class="close-btn"
+                id="closeModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="noticeForm">
+
+            <input
+                type="hidden"
+                id="noticeId"
+            >
+
+
+            <div class="form-group">
+
+                <label>Notice Title *</label>
+
+                <input
+                    type="text"
+                    id="noticeTitle"
+                    placeholder="Enter notice title"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Category *</label>
+
+                    <select id="category" required>
+
+                        <option value="">Select Category</option>
+                        <option value="General">General</option>
+                        <option value="Fee">Fee</option>
+                        <option value="Mess">Mess</option>
+                        <option value="Maintenance">
+                            Maintenance
+                        </option>
+                        <option value="Event">Event</option>
+                        <option value="Emergency">
+                            Emergency
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Notice Date *</label>
+
+                    <input
+                        type="date"
+                        id="noticeDate"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>Expiry Date</label>
+
+                    <input
+                        type="date"
+                        id="expiryDate"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Priority</label>
+
+                    <select id="priority">
+
+                        <option value="Normal">Normal</option>
+                        <option value="Important">
+                            Important
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Notice Description *</label>
+
+                <textarea
+                    id="description"
+                    rows="6"
+                    placeholder="Write notice details..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="cancelBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+                    Save Notice
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="../js/notices.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,388 @@
+/* =========================
+   Notice Actions
+========================= */
+
+.notice-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.notice-actions .search-box {
+    min-width: 240px;
+    flex: 1;
+}
+
+.notice-actions select {
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    background: white;
+    outline: none;
+}
+
+
+/* =========================
+   Notice Stats
+========================= */
+
+.notice-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.notice-stat {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.notice-stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: #eef2ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.active-icon {
+    background: #ecfdf5;
+}
+
+.important-icon {
+    background: #fff7ed;
+}
+
+.expired-icon {
+    background: #f3f4f6;
+}
+
+.notice-stat span {
+    display: block;
+    color: #6b7280;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.notice-stat strong {
+    font-size: 25px;
+    color: #111827;
+}
+
+
+/* =========================
+   Notice List
+========================= */
+
+.notice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* =========================
+   Notice Card
+========================= */
+
+.notice-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 13px;
+    padding: 18px;
+    transition: 0.2s;
+    background: #ffffff;
+}
+
+.notice-item:hover {
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+}
+
+.notice-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.notice-title-area {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.notice-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #eef2ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.notice-title {
+    margin: 0;
+    font-size: 17px;
+    color: #111827;
+}
+
+.notice-meta {
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.notice-description {
+    margin: 15px 0 0 54px;
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+
+/* =========================
+   Badges
+========================= */
+
+.notice-badges {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.notice-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.category-badge {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.important-badge {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.active-badge {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.expired-badge {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+
+/* =========================
+   Notice Actions
+========================= */
+
+.notice-item-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 15px;
+    margin-left: 54px;
+}
+
+.notice-action-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.notice-edit {
+    background: #eff6ff;
+}
+
+.notice-delete {
+    background: #fef2f2;
+}
+
+
+/* =========================
+   Empty State
+========================= */
+
+.empty-notices {
+    text-align: center;
+    padding: 50px 20px;
+    color: #6b7280;
+}
+
+.empty-notices .empty-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   Modal
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    margin: 0;
+}
+
+.modal-header p {
+    color: #6b7280;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.close-btn {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+    color: #6b7280;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.secondary-btn {
+    padding: 11px 18px;
+    border: 1px solid #d1d5db;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 950px) {
+
+    .notice-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .notice-actions > * {
+        width: 100%;
+    }
+
+    .notice-actions .search-box {
+        min-width: 100%;
+    }
+
+    .notice-top {
+        flex-direction: column;
+    }
+
+    .notice-description,
+    .notice-item-actions {
+        margin-left: 0;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .notice-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
