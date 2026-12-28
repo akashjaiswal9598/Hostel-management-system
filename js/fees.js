@@ -11,8 +11,8 @@ if (localStorage.getItem("isLoggedIn") !== "true") {
 // API
 // ==========================================
 
-const STUDENT_API = "http://localhost:5000/api/students";
-const PAYMENT_API = "http://localhost:5000/api/fees";
+const STUDENT_API = "/api/students";
+const PAYMENT_API = "/api/fees";
 
 let students = [];
 let payments = [];

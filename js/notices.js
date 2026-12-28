@@ -7,7 +7,7 @@ if (localStorage.getItem("isLoggedIn") !== "true") {
 // ===============================
 // API
 // ===============================
-const NOTICE_API = "http://localhost:5000/api/notices";
+const NOTICE_API = "/api/notices";
 let notices = [];
 let editingId = null;
 // ===============================

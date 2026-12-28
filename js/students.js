@@ -4,8 +4,8 @@ if (localStorage.getItem("isLoggedIn") !== "true") {
 }
 
 // API
-const API_URL = "http://localhost:5000/api/students";
-const ROOM_API_URL = "http://localhost:5000/api/rooms";
+const API_URL = "/api/students";
+const ROOM_API_URL = "/api/rooms";
 
 let students = [];
 let rooms = [];

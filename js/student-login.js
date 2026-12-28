@@ -1,4 +1,4 @@
-const API="http://localhost:5000/api";
+const API="/api";
 const loginForm=document.getElementById("loginForm");
 const loginMessage=document.getElementById("loginMessage");
 const rememberMe=document.getElementById("rememberMe");

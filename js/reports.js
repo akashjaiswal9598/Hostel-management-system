@@ -7,7 +7,7 @@ if (localStorage.getItem("isLoggedIn") !== "true") {
 // ===============================
 // API
 // ===============================
-const REPORT_API = "http://localhost:5000/api/reports";
+const REPORT_API = "/api/reports";
 // ===============================
 // DATA
 // ===============================

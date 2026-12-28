@@ -7,7 +7,7 @@ if (localStorage.getItem("isLoggedIn") !== "true") {
 // ===============================
 // API
 // ===============================
-const DASHBOARD_API = "http://localhost:5000/api/dashboard";
+const DASHBOARD_API = "/api/dashboard";
 // ===============================
 // ELEMENTS
 // ===============================

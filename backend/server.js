@@ -32,12 +32,12 @@ app.use("/api/mess", messRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/student-portal", studentPortalRoutes);
 
-app.get("/", (req, res) => {
-    res.json({
-        success: true,
-        message: "Smart Hostel API is running"
-    });
-});
+
+const path = require("path");
+for (const dir of ["frontend","css","js"]){
+    app.use('/${dir}',express.static(path.json(__dirname, "..", dir)));
+}
+app.get("/",(req,res)=> res.redirect("/frontend/login.html"));
 
 const PORT = process.env.PORT || 5000;
 

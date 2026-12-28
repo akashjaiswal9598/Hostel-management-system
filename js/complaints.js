@@ -2,8 +2,8 @@
 // SMART HOSTEL - COMPLAINT MANAGEMENT
 // MYSQL VERSION
 // =========================================
-const STUDENT_API = "http://localhost:5000/api/students";
-const COMPLAINT_API = "http://localhost:5000/api/complaints";
+const STUDENT_API = "/api/students";
+const COMPLAINT_API = "/api/complaints";
 
 let students = [];
 let complaints = [];

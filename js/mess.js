@@ -7,8 +7,8 @@ if (localStorage.getItem("isLoggedIn") !== "true") {
 // ===============================
 // API
 // ===============================
-const MESS_API = "http://localhost:5000/api/mess";
-const STUDENT_API = "http://localhost:5000/api/students";
+const MESS_API = "/api/mess";
+const STUDENT_API = "/api/students";
 // ===============================
 // Data
 // ===============================

@@ -8,8 +8,8 @@ if (localStorage.getItem("isLoggedIn") !== "true") {
 // ===============================
 // API URLs
 // ===============================
-const STUDENT_API = "http://localhost:5000/api/students";
-const ATTENDANCE_API = "http://localhost:5000/api/attendance";
+const STUDENT_API = "/api/students";
+const ATTENDANCE_API = "/api/attendance";
 
 // ===============================
 // Data
