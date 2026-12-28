@@ -35,7 +35,7 @@ app.use("/api/student-portal", studentPortalRoutes);
 
 const path = require("path");
 for (const dir of ["frontend","css","js"]){
-    app.use('/${dir}',express.static(path.json(__dirname, "..", dir)));
+    app.use('/${dir}',express.static(path.join(__dirname, "..", dir)));
 }
 app.get("/",(req,res)=> res.redirect("/frontend/login.html"));
 
