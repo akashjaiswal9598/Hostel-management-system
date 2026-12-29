@@ -476,3 +476,14 @@ th {
         display: none;
     }
 }
+.sidebar { height: 100dvh; overflow-y: auto; }
+.sidebar > * { flex-shrink: 0; }
+.menu-toggle { display: block; border: 0; background: none; font-size: 24px; cursor: pointer; }
+@media (min-width: 801px) {
+  body.menu-closed .sidebar { display: none; }
+  body.menu-closed .main-content { margin-left: 0; }
+}
+@media (max-width: 800px) {
+  body .main-content { margin-left: 0; min-width: 0; }
+  .main-content table { display: block; overflow-x: auto; }
+}
