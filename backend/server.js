@@ -1,3 +1,4 @@
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -32,12 +33,12 @@ app.use("/api/mess", messRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/student-portal", studentPortalRoutes);
 
+const root = path.join(__dirname, "..");
+app.use("/frontend", express.static(path.join(root, "frontend")));
+app.use("/css", express.static(path.join(root, "css")));
+app.use("/js", express.static(path.join(root, "js")));
 
-const path = require("path");
-for (const dir of ["frontend","css","js"]){
-    app.use('/${dir}',express.static(path.join(__dirname, "..", dir)));
-}
-app.get("/",(req,res)=> res.redirect("/frontend/login.html"));
+app.get("/", (req, res) => res.redirect("/frontend/login.html"));
 
 const PORT = process.env.PORT || 5000;
 
