@@ -7,8 +7,10 @@ const db = mysql.createPool({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME || "smart_hostel",
     ssl: { minVersion: "TLSv1.2", rejectUnauthorized: true },
-    waitForConnections: true,
-    connectionLimit: 10
+    connectionLimit:5,
+    maxIdle:1,
+    idleTimeout:60000,
+    enableKeepAlive:true
 });
 
 async function testConnection() {
